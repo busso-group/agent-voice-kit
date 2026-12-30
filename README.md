@@ -14,6 +14,7 @@ Kit limpio y reutilizable para operar agentes de IA (Antigravity, Claude Code, C
    - Incluye soporte para vincular grupos de WhatsApp a `conversationId` específicos, transcripción de notas de voz, TTS, parches de Baileys (`scripts/patch-baileys.js`) y herramientas MCP por STDIO/SSE.
 
 3. **`server-example/`** — Servidor HTTP Python mínimo (`voice_server_example.py`) que implementa el contrato exacto que espera `android-bridge/` (`/health`, `/api/ask`, `/api/voice`, `/rayban/speak`, `/rayban/outbox`) para probar el flujo en 1 minuto y conectarlo con tu propio orquestador.
+   - Incluye **`hybrid_stt_pipeline.py`**: implementación de referencia del pipeline STT híbrido en 2 pasadas (filtro de silencio por duración/RMS + `faster-whisper` como ancla acústica + `Gemini` árbitro multimodal con glosario/contexto + detector anti-alucinación + gate de confirmación fail-closed de 120 s para acciones irreversibles).
 
 ## Inicio rápido
 
